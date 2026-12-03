@@ -1,64 +1,16 @@
 const DAYS=["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado","Domingo"],SHORT=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
 
 const seed=[
-["Segunda-feira","Treino 1: Quadríceps + Glúteos","Quadríceps + Glúteos",[
-["Hack Squat","Quadríceps","Hack squat",3,"10 a 12"],
-["Leg Press","Quadríceps","Leg press",3,"10 a 12"],
-["Cadeira Extensora","Quadríceps","Máquina",3,"12 a 15"],
-["Hack Squat Invertido","Quadríceps","Hack squat",3,"10 a 12"],
-["Agachamento Búlgaro","Glúteos/Quadríceps","Halteres",3,"10 a 12"],
-["Glúteo no Cabo","Glúteos","Cabo",3,"12 a 15"],
-["Cadeira Adutora","Adutores","Máquina",3,"12 a 15"],
-["Prancha","Abdominal","Peso corporal",3,"30 a 45 s"]
-]],
-["Terça-feira","Treino 2: Costas + Ombros","Costas + Ombros",[
-["Remada Curvada","Costas","Barra",3,"10 a 12"],
-["Puxada Alta Frente","Costas","Polia",3,"10 a 12"],
-["Remada Unilateral","Costas","Halter",3,"10 a 12"],
-["Face Pull","Deltoide posterior/Costas","Cabo",3,"15 a 20"],
-["Desenvolvimento com Halteres","Ombros","Halteres",3,"10 a 12"],
-["Elevação Lateral","Ombros","Halteres",3,"12 a 15"],
-["Prancha lateral","Abdominal","Peso corporal",3,"30 a 45 s por lado"]
-]],
-["Quarta-feira","Treino 3: Posteriores + Glúteos","Posteriores + Glúteos",[
-["Stiff","Posteriores","Barra ou halteres",3,"10 a 12"],
-["Mesa Flexora","Posteriores","Máquina",3,"12 a 15"],
-["Flexora Sentada","Posteriores","Máquina",3,"12 a 15"],
-["Elevação Pélvica","Glúteos","Barra ou máquina",3,"10 a 12"],
-["Coice no Cabo","Glúteos","Cabo",3,"12 a 15"],
-["Panturrilha em Pé","Panturrilhas","Máquina",4,"15 a 20"],
-["Abdominal Elevação de Pernas no Solo","Abdominal","Peso corporal",3,"12 a 15"]
-]],
-["Quinta-feira","Treino 4: Tríceps + Peito + Bíceps","Tríceps + Peito + Bíceps",[
-["Supino Inclinado","Peito","Halteres ou máquina",3,"10 a 12"],
-["Voador","Peito","Máquina",3,"12 a 15"],
-["Tríceps na Polia","Tríceps","Polia",3,"10 a 12"],
-["Tríceps Francês","Tríceps","Halter",3,"10 a 12"],
-["Rosca Direta","Bíceps","Barra",3,"10 a 12"],
-["Rosca Martelo","Bíceps","Halteres",3,"10 a 12"],
-["Abdominal Bicicleta","Abdominal","Peso corporal",3,"30 a 45 s por lado"]
-]],
-["Sexta-feira","Treino 5: Pernas Completas","Pernas completas",[
-["Agachamento Smith","Quadríceps/Glúteos","Smith",3,"10 a 12"],
-["Afundo","Quadríceps/Glúteos","Peso livre",3,"10 a 12"],
-["Prensa Unilateral","Quadríceps","Leg press",3,"10 a 12"],
-["Flexora Sentada","Posteriores","Máquina",3,"12 a 15"],
-["Agachamento Sumô","Glúteos/Adutores","Peso livre",3,"10 a 12"],
-["Cadeira Abdutora","Glúteos/Abdutores","Máquina",3,"15 a 20"],
-["Abdominal Crunch","Abdominal","Peso corporal",3,"20 a 30"]
-]],
-["Sábado","Treino 6: Superiores Completos","Superiores completos",[
-["Remada Baixa","Costas","Cabo",3,"10 a 12"],
-["Pulldown Neutro","Costas","Polia",3,"12 a 15"],
-["Crucifixo","Peito","Halteres",3,"12 a 15"],
-["Elevação Lateral","Ombros","Halteres",3,"12 a 15"],
-["Elevação Frontal","Ombros","Halteres",3,"12 a 15"],
-["Rosca Concentrada","Bíceps","Halter",3,"10 a 12"],
-["Tríceps Coice","Tríceps","Halter",3,"12 a 15"],
-["Abdominal Escalada","Abdominal","Peso corporal",3,"30 a 45 s"]
-]],
+["Segunda-feira","Treino A: Quadríceps + glúteos","Quadríceps e glúteos",[["Hack Squat", "Quadríceps", "Hack squat", 3, "10–12"],["Leg Press", "Quadríceps", "Leg press", 3, "10–12"],["Cadeira Extensora", "Quadríceps", "Máquina", 3, "12–15"],["Hack Squat Invertido", "Glúteos/Quadríceps", "Hack squat", 3, "10–12"],["Agachamento Búlgaro", "Quadríceps/Glúteos", "Halteres", 3, "10–12"],["Glúteo no Cabo", "Glúteos", "Cabo", 3, "12–15"],["Cadeira Adutora", "Adutores", "Máquina", 3, "12–15"],["Prancha", "Abdominal", "Peso corporal", 3, "30–45 s"]]],
+["Terça-feira","Treino B: Costas + ombros","Costas e ombros",[["Remada Curvada", "Costas", "Barra", 3, "10–12"],["Puxada Alta Frente", "Costas", "Polia", 3, "10–12"],["Remada Unilateral", "Costas", "Halter", 3, "10–12"],["Face Pull", "Costas/Deltoide posterior", "Cabo", 3, "15–20"],["Desenvolvimento com Halteres", "Ombros", "Halteres", 3, "10–12"],["Elevação Lateral", "Ombros", "Halteres", 3, "12–15"],["Prancha lateral", "Abdominal", "Peso corporal", 3, "30–45 s por lado"]]],
+["Quarta-feira","Treino C: Posteriores + glúteos","Posteriores e glúteos",[["Stiff", "Posteriores/Glúteos", "Barra ou halteres", 3, "10–12"],["Mesa Flexora", "Posteriores", "Máquina", 3, "12–15"],["Flexora Sentada", "Posteriores", "Máquina", 3, "12–15"],["Elevação Pélvica", "Glúteos", "Peso corporal/halter", 3, "10–12"],["Coice no Cabo", "Glúteos", "Cabo", 3, "12–15"],["Panturrilha em Pé", "Panturrilhas", "Máquina", 4, "15–20"],["Abdominal Elevação de Pernas no solo", "Abdominal", "Peso corporal", 3, "12–15"]]],
+["Quinta-feira","Treino D: Tríceps + peito + bíceps","Tríceps, peito e bíceps",[["Supino Inclinado", "Peito", "Halteres ou máquina", 3, "10–12"],["Voador", "Peito", "Máquina", 3, "12–15"],["Tríceps na Polia", "Tríceps", "Polia", 3, "10–12"],["Tríceps Francês", "Tríceps", "Halter", 3, "10–12"],["Rosca Direta", "Bíceps", "Barra", 3, "10–12"],["Rosca Martelo", "Bíceps", "Halteres", 3, "10–12"],["Abdominal bicicleta", "Abdominal", "Peso corporal", 3, "30–45 s por lado"]]],
+["Sexta-feira","Treino E: Pernas completas","Pernas completas",[["Agachamento Smith", "Quadríceps", "Smith", 3, "10–12"],["Afundo", "Quadríceps/Glúteos", "Peso livre", 3, "10–12"],["Prensa Unilateral", "Quadríceps/Posteriores", "Leg press", 3, "10–12"],["Flexora Sentada", "Posteriores", "Máquina", 3, "12–15"],["Agachamento Sumô", "Quadríceps/Glúteos", "Halter ou barra", 3, "10–12"],["Cadeira Abdutora", "Glúteos/Abdutores", "Máquina", 3, "15–20"],["Abdominal Crunch", "Abdominal", "Peso corporal", 3, "20–30"]]],
+["Sábado","Treino F: Superiores completos","Superiores completos",[["Remada Baixa", "Costas", "Cabo", 3, "10–12"],["Pulldown Neutro", "Costas", "Polia", 3, "12–15"],["Crucifixo", "Peito", "Halteres", 3, "12–15"],["Elevação Lateral", "Ombros", "Halteres", 3, "12–15"],["Elevação Frontal", "Ombros", "Halteres", 3, "12–15"],["Rosca Concentrada", "Bíceps", "Halter", 3, "10–12"],["Tríceps Coice", "Tríceps", "Halter", 3, "12–15"],["Abdominal Escalada", "Abdominal", "Peso corporal", 3, "30–45 s"]]],
 ["Domingo","Descanso / Recuperação","Recuperação",[]]
 ];
+
+const FICHA_VERSION=2;
 
 /* =========================================
    TEMAS POR PERFIL
@@ -95,7 +47,7 @@ const initial=()=>({
         title:w[1],
         muscle:w[2],
         exercises:w[3].map((e,i)=>({
-            id:"e"+wi+"_"+i,
+            id:"f2"+wi+"_"+i,
             name:e[0],
             muscle:e[1],
             equipment:e[2],
@@ -171,7 +123,8 @@ function load(){
                 store=tx.objectStore("data"),
                 profileReq=store.get("state_"+activeProfile),
                 legacyReq=store.get("state"),
-                sharedReq=store.get("shared_workouts");
+                sharedReq=store.get("shared_workouts"),
+                verReq=store.get("ficha_ver");
 
             tx.oncomplete=()=>{
                 state=profileReq.result||
@@ -183,6 +136,18 @@ function load(){
                 }else{
                     const wtx=db.transaction("data","readwrite");
                     wtx.objectStore("data").put(state.workouts,"shared_workouts");
+                }
+
+                if(verReq.result!==FICHA_VERSION){
+                    const favs={};
+                    (state.workouts||[]).forEach(w=>w.exercises.forEach(e=>{if(e.favorite)favs[e.name]=true;}));
+                    const fresh=initial().workouts;
+                    fresh.forEach(w=>w.exercises.forEach(e=>e.favorite=!!favs[e.name]));
+                    state.workouts=fresh;
+                    const mtx=db.transaction("data","readwrite"),ms=mtx.objectStore("data");
+                    ms.put(fresh,"shared_workouts");
+                    ms.put(FICHA_VERSION,"ficha_ver");
+                    ms.put(activeProfile==="admin"?Date.now():0,"ficha_at");
                 }
 
                 ensureState();
@@ -279,12 +244,18 @@ async function selectProfile(profile){
         return;
     }
 
+    profileGen++;
+    profileConfirmed=false;
     activeProfile=profile==="friend"?"friend":"admin";
 
     try{localStorage.setItem("meuTreinoPerfilAtivo",activeProfile);}catch(e){}
 
     await load();
+    state.owner=activeProfile;
     ownState=state;
+    await takeSnapshot();
+    try{await fixNatyData(false);}catch(e){}
+    profileConfirmed=true;
     viewing=false;
     fichaSig=fsig(state.workouts);
     pollN=0;
@@ -305,6 +276,51 @@ document.querySelectorAll("[data-profile]").forEach(b=>
 
 $("profileSwitchHome").onclick=openProfilePicker;
 
+/* ----- descanso / troca de dias (vale só para a semana atual) ----- */
+function swapPreview(){
+    const eff=effWeek(wkStart(new Date())),a=+$("swapRest").value,b=+$("swapTo").value;
+    $("swapPreview").textContent=a===b?"Escolha dois dias diferentes.":
+        !eff[b].exercises.length?`${DAYS[a]} vira descanso e "${eff[a].title}" vai para ${DAYS[b]}.`:
+        `"${eff[a].title}" e "${eff[b].title}" trocam de dia.`;
+}
+
+function openSwap(){
+    const eff=effWeek(wkStart(new Date())),t=todayIndex(),
+        opts=eff.map((w,i)=>`<option value="${i}">${DAYS[i]}${i===t?" (hoje)":""} • ${esc(w.title)}</option>`).join("");
+    $("swapRest").innerHTML=opts;
+    $("swapTo").innerHTML=opts;
+    $("swapRest").value=t;
+    let to=eff.findIndex((w,i)=>i!==t&&!w.exercises.length);
+    if(to<0)to=(t+1)%7;
+    $("swapTo").value=to;
+    swapPreview();
+    $("swapModal").classList.remove("hidden");
+}
+
+function bindSwap(){
+    $("swapBtn").onclick=openSwap;
+    $("swapClose").onclick=()=>$("swapModal").classList.add("hidden");
+    $("swapRest").onchange=$("swapTo").onchange=swapPreview;
+
+    $("swapApply").onclick=()=>{
+        const a=+$("swapRest").value,b=+$("swapTo").value;
+        if(a===b){toast("Escolha dois dias diferentes");return;}
+        const key=waterKey(wkStart(new Date()));
+        state.prefs.swaps=state.prefs.swaps||{};
+        (state.prefs.swaps[key]=state.prefs.swaps[key]||[]).push([a,b]);
+        pickedFor="";
+        save().then(()=>{$("swapModal").classList.add("hidden");render();toast("Semana atualizada ♡");});
+    };
+
+    $("swapReset").onclick=()=>{
+        const key=waterKey(wkStart(new Date()));
+        if(!(state.prefs.swaps&&state.prefs.swaps[key])){toast("Nenhuma troca nesta semana");return;}
+        delete state.prefs.swaps[key];
+        pickedFor="";
+        save().then(()=>{$("swapModal").classList.add("hidden");render();toast("Trocas desfeitas");});
+    };
+}
+
 /* ----- semanas ----- */
 const wkStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x;};
 const fmtDM=d=>d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
@@ -324,18 +340,20 @@ function bestEntry(w,start){
 function renderHome(){
     const t=todayIndex(),cur=wkStart(new Date()),todayStr=new Date().toDateString();
 
-    if(pickedFor!==todayStr||!state.workouts.some(x=>x.id===pickedWorkout)){
-        pickedWorkout=state.workouts[t].id;
+    const effCur=effWeek(cur);
+
+    if(pickedFor!==todayStr||!effCur.some(x=>x.id===pickedWorkout)){
+        pickedWorkout=effCur[t].id;
         pickedFor=todayStr;
     }
 
-    $("workoutPicker").innerHTML=state.workouts.map((x,i)=>
+    $("workoutPicker").innerHTML=effCur.map((x,i)=>
         `<option value="${esc(x.id)}">${DAYS[i]}${i===t?" (hoje)":i===(t+1)%7?" (amanhã)":""} • ${esc(x.title)}</option>`
     ).join("");
     $("workoutPicker").value=pickedWorkout;
 
-    const idx=state.workouts.findIndex(x=>x.id===pickedWorkout),
-        w=state.workouts[idx];
+    const idx=effCur.findIndex(x=>x.id===pickedWorkout),
+        w=effCur[idx];
 
     document.querySelector(".hero .eyebrow").textContent=idx===t?"TREINO DO DIA":"TREINO ESCOLHIDO";
     $("todayWorkout").textContent=w.title;
@@ -382,19 +400,20 @@ function renderHome(){
     const start=new Date(cur);
     start.setDate(start.getDate()-7*weekOffset);
 
+    const effShown=effWeek(start);
     let doneCount=0,strip="";
     SHORT.forEach((d,i)=>{
         const day=new Date(start);day.setDate(day.getDate()+i);
-        const wo=state.workouts[i],
+        const wo=effShown[i],
             en=wo&&wo.exercises.length?bestEntry(wo,start):null,
             done=!!en&&(en.percent||0)>=100,
             part=!!en&&!done&&(en.percent||0)>0;
-        if(done&&i<6)doneCount++;
-        strip+=`<div class="week-day ${weekOffset===0&&i===t?"today":""} ${done?"done":""} ${part?"part":""}">${d}<b>${day.getDate()}</b><span class="wk">${done?"✓":part?"◐":i===6?"♡":""}</span></div>`;
+        if(done)doneCount++;
+        strip+=`<div class="week-day ${weekOffset===0&&i===t?"today":""} ${done?"done":""} ${part?"part":""}">${d}<b>${day.getDate()}</b><span class="wk">${done?"✓":part?"◐":(!wo||!wo.exercises.length)?"♡":""}</span></div>`;
     });
 
     $("weekStrip").innerHTML=strip;
-    $("weekCount").textContent=`${doneCount}/6 concluídos`;
+    $("weekCount").textContent=`${doneCount}/${plannedPerWeek()} concluídos`;
     $("totalSessions").textContent=state.history.filter(h=>(h.percent||0)>=100).length;
 }
 
@@ -635,7 +654,7 @@ function renderProgress(){
 /* ----- utilidades ----- */
 let progPeriod="4",progressGroups={},progSel=[],progSelInit=false;
 
-const wlabel=t=>String(t||"Outros").replace(/^\s*Treino\s*\d+\s*[:\-–—]\s*/i,"").trim()||"Outros";
+const wlabel=t=>String(t||"Outros").replace(/^\s*Treino\s*[A-Za-z0-9]+\s*[:\-–—|]\s*/i,"").trim()||"Outros";
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return Number.isFinite(n)?n:0;};
 const est1rm=(w,r)=>r>0?w*(1+Math.min(r,12)/30):w;
 const hDate=h=>new Date(h.date);
@@ -643,7 +662,13 @@ const fmtInt=v=>Math.round(v).toLocaleString("pt-BR");
 const fmt1=v=>(Math.round(v*10)/10).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
 const fmtVol=v=>v>=10000?(v/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})+" t":fmtInt(v)+" kg";
 const plannedPerWeek=()=>state.workouts.filter(w=>w.exercises.length).length||6;
-const plannedUpToToday=()=>state.workouts.slice(0,todayIndex()+1).filter(w=>w.exercises.length).length;
+function effWeek(start){
+    const w=state.workouts.slice(0,7),
+        sw=((state.prefs||{}).swaps||{})[waterKey(start)]||[];
+    sw.forEach(p=>{const a=p[0],b=p[1];if(w[a]&&w[b])[w[a],w[b]]=[w[b],w[a]];});
+    return w;
+}
+const plannedUpToToday=()=>effWeek(wkStart(new Date())).slice(0,todayIndex()+1).filter(w=>w.exercises.length).length;
 const themeNow=()=>THEMES[activeProfile]||THEMES.friend;
 
 function progWindow(){
@@ -739,7 +764,7 @@ function buildAlerts(){
 
     /* ritmo da semana */
     const t=todayIndex(),cur=wkStart(new Date());
-    const expected=state.workouts.slice(0,t).filter(w=>w.exercises.length).length;
+    const expected=effWeek(cur).slice(0,t).filter(w=>w.exercises.length).length;
     const doneWeek=H.filter(h=>(h.percent||0)>=100&&inWeek(h,cur)).length;
     if(expected-doneWeek>=2)A.push({lvl:"warn",ic:"📅",t:`${expected-doneWeek} treinos atrás da semana`,x:`Você concluiu ${doneWeek} de ${expected} treinos que já deveriam ter acontecido esta semana.`});
     else if(t>=3&&doneWeek>=expected&&doneWeek>0)A.push({lvl:"good",ic:"✅",t:"Semana em dia",x:`${doneWeek} treino(s) concluído(s) até agora.`});
@@ -1110,7 +1135,8 @@ function renderPRs(){
 }
 
 /* ----- evolução por exercício (vários no mesmo gráfico) ----- */
-const PCOL=()=>[themeNow().dark,"#e3a03a","#2f8f5b","#5a8fd6","#c0556f"];
+const PCOL=()=>[themeNow().dark,"#e3a03a","#2f8f5b","#5a8fd6","#c0556f","#8e5bd0","#13a8a8","#d9622b","#7a8b2f","#c2478f","#4c6ef5","#8d6e4b"];
+const PROG_MAX=12;
 
 function fillProgressExercises(){
     const names=[...(progressGroups[$("progressGroup").value]||[])];
@@ -1122,7 +1148,7 @@ function fillProgressExercises(){
 function renderExChips(names){
     const cols=PCOL();
     $("exSelected").innerHTML=progSel.length?progSel.map((n,i)=>
-        `<span class="selchip" style="--c:${cols[i%5]}"><i></i>${esc(n)}<button type="button" data-rm="${esc(n)}" aria-label="Remover">×</button></span>`
+        `<span class="selchip" style="--c:${cols[i%cols.length]}"><i></i>${esc(n)}<button type="button" data-rm="${esc(n)}" aria-label="Remover">×</button></span>`
     ).join(""):`<span class="muted">Nenhum exercício escolhido.</span>`;
 
     $("exChips").innerHTML=names.map(n=>
@@ -1138,7 +1164,7 @@ $("exChips").onclick=e=>{
     const n=b.dataset.n;
     if(progSel.includes(n))progSel=progSel.filter(x=>x!==n);
     else{
-        if(progSel.length>=5){toast("Máximo de 5 exercícios no mesmo gráfico");return;}
+        if(progSel.length>=PROG_MAX){toast(`Máximo de ${PROG_MAX} exercícios no mesmo gráfico`);return;}
         progSel.push(n);
     }
     progSelInit=true;
@@ -1168,7 +1194,7 @@ function drawChart(){
         let run=-Infinity;
         all.forEach((s,k)=>{s.pr=k>0&&s.maxW>run+1e-9;run=Math.max(run,s.maxW);});
         const pts=progPeriod==="all"?all:all.filter(s=>s.date>=win.start);
-        return {name,col:cols[i%5],all,pts,i};
+        return {name,col:cols[i%cols.length],all,pts,i};
     });
 
     const dayKeys=[...new Set(series.flatMap(s=>s.pts.map(p=>waterKey(p.date))))].sort(),
@@ -1204,7 +1230,7 @@ function drawChart(){
         const k=waterKey(p.date),cx=px(k),cy=y(p.maxW);
         if(p.pr){x.strokeStyle="#e3a03a";x.lineWidth=2.5;x.beginPath();x.arc(cx,cy,8,0,7);x.stroke();}
         x.fillStyle=s.col;x.beginPath();x.arc(cx,cy,4.5,0,7);x.fill();
-        x.fillStyle="#332a30";x.fillText(fmt1(p.maxW),cx,s.i%2===0?cy-12:cy+18);
+        if(series.length<=4||p===s.pts[s.pts.length-1]){x.fillStyle="#332a30";x.fillText(fmt1(p.maxW),cx,s.i%2===0?cy-12:cy+18);}
     }));
 
     wrap.scrollLeft=wrap.scrollWidth;
@@ -1313,8 +1339,37 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)remTick();
 const waterTotal=key=>(state.water[key]||[]).reduce((a,b)=>a+b,0);
 
 /* Liga os botões da aba Água (o HTML está no index.html) */
+let waterSel=null;
+
 function bindWater(){
     if(!$("water"))return;
+
+    waterSel=waterKey();
+
+    $("waterPrev").onclick=()=>{
+        const d=keyToDate(waterSel);d.setDate(d.getDate()-1);
+        waterSel=waterKey(d);renderWater();
+    };
+    $("waterNext").onclick=()=>{
+        if(waterSel>=waterKey())return;
+        const d=keyToDate(waterSel);d.setDate(d.getDate()+1);
+        waterSel=waterKey(d);renderWater();
+    };
+    $("waterWeek").onclick=ev=>{
+        const b=ev.target.closest("[data-wd]");
+        if(b){waterSel=b.dataset.wd;renderWater();}
+    };
+    $("waterSetTotal").onclick=()=>{
+        const cur=waterTotal(waterSel),
+            raw=prompt(`Total de água de ${keyBR(waterSel)} (em ml, ex.: 3000):`,cur||"");
+        if(raw===null)return;
+        const v=Math.round(+String(raw).replace(",","."));
+        if(!(v>=0&&v<=20000)){toast("Informe um total entre 0 e 20000 ml");return;}
+        if(v===0)delete state.water[waterSel];
+        else state.water[waterSel]=[v];
+        save().then(renderWater);
+        toast(`Água de ${keyBR(waterSel)}: ${v} ml`);
+    };
 
     document.querySelectorAll("[data-water]").forEach(b=>
         b.onclick=()=>addWater(+b.dataset.water)
@@ -1326,7 +1381,7 @@ function bindWater(){
     };
 
     $("waterUndo").onclick=()=>{
-        const key=waterKey(),
+        const key=waterSel,
             list=state.water[key]||[];
 
         if(!list.length){toast("Nada para desfazer");return;}
@@ -1358,20 +1413,28 @@ function addWater(ml){
         return;
     }
 
-    const key=waterKey();
+    const key=waterSel||waterKey();
     (state.water[key]=state.water[key]||[]).push(ml);
 
     save().then(renderWater);
 
     const goal=state.prefs.waterGoal||2000;
-    toast(waterTotal(key)>=goal?"Meta de hoje batida! 🎉":`+${ml} ml registrados`);
+    toast(waterTotal(key)>=goal?"Meta do dia batida! 🎉":`+${ml} ml registrados`);
 }
 
 function renderWater(){
     if(!$("water"))return;
 
+    if(!waterSel||waterSel>waterKey())waterSel=waterKey();
+
+    const tk=waterKey(),yd=new Date();
+    yd.setDate(yd.getDate()-1);
+    $("waterDayLabel").textContent=waterSel===tk?"Hoje":waterSel===waterKey(yd)?"Ontem":
+        keyToDate(waterSel).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"});
+    $("waterNext").disabled=waterSel>=tk;
+
     const goal=state.prefs.waterGoal||2000,
-        total=waterTotal(waterKey()),
+        total=waterTotal(waterSel),
         pct=Math.round(total/goal*100);
 
     $("waterTotal").textContent=total;
@@ -1388,11 +1451,11 @@ function renderWater(){
         const d=new Date();
         d.setDate(d.getDate()-i);
 
-        const t=waterTotal(waterKey(d)),
+        const kd=waterKey(d),t=waterTotal(kd),
             h=Math.min(100,Math.round(t/goal*100));
 
         html+=`
-            <div class="water-day ${t>=goal?"goal":""}" title="${t} ml">
+            <div class="water-day ${t>=goal?"goal":""} ${kd===waterSel?"sel":""}" data-wd="${kd}" title="${t} ml">
                 <div class="col"><i style="height:${h}%"></i></div>
                 ${SHORT[(d.getDay()+6)%7]}
                 <b>${t>=1000?(t/1000).toFixed(1)+"L":t}</b>
@@ -1440,6 +1503,24 @@ function bindWeight(){
         if(!b||b.disabled)return;
         weightSel=b.dataset.day;
         renderWeight();
+    };
+
+    $("weightList").onclick=ev=>{
+        const e=ev.target.closest("[data-wedit]"),d=ev.target.closest("[data-wdel]");
+        if(e){
+            const k=e.dataset.wedit,dt=keyToDate(k);
+            weightSel=k;
+            weightView={y:dt.getFullYear(),m:dt.getMonth()};
+            renderWeight();
+            $("weightInput").scrollIntoView({behavior:"smooth",block:"center"});
+            $("weightInput").focus();
+        }else if(d){
+            const k=d.dataset.wdel;
+            if(!confirm(`Excluir o peso de ${keyBR(k)} (${fmtKg(state.weight[k])} kg)?`))return;
+            delete state.weight[k];
+            save().then(renderWeight);
+            toast("Peso excluído");
+        }
     };
 
     $("weightSave").onclick=()=>{
@@ -1562,7 +1643,16 @@ function renderWeight(){
     $("weightInput").value=state.weight[weightSel]!=null?fmtKg(state.weight[weightSel]):"";
 
     drawWeightChart();
+    renderWeightList();
     renderMeasures();
+}
+
+function renderWeightList(){
+    if(!$("weightList"))return;
+    const keys=Object.keys(state.weight||{}).sort().reverse();
+    $("weightList").innerHTML=keys.length?keys.map(k=>
+        `<div class="meas-item"><div><b>${keyToDate(k).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"})}</b><span>${fmtKg(state.weight[k])} kg</span></div><div class="wr-btn" style="display:flex;gap:6px"><button type="button" class="soft" data-wedit="${k}" aria-label="Editar">✎ Editar</button><button type="button" class="soft" data-wdel="${k}" aria-label="Excluir">🗑</button></div></div>`
+    ).join(""):`<p class="muted">Nenhum peso registrado ainda.</p>`;
 }
 
 function drawWeightChart(){
@@ -1725,8 +1815,8 @@ function renderSession(){
             ${logs.map((s,i)=>`
                 <div class="set-row ${s.done?"done":s.skipped?"skipped":""}">
                     <label>${i+1}</label>
-                    <input type="number" min="0" step="0.5" placeholder="0" value="${esc(s.weight)}" data-weight="${i}">
-                    <input type="number" min="0" placeholder="—" value="${esc(s.reps)}" data-reps="${i}">
+                    <input type="number" min="0" step="0.5" placeholder="0" value="${esc(s.weight)}" data-weight="${i}" enterkeyhint="next">
+                    <input type="number" min="0" placeholder="—" value="${esc(s.reps)}" data-reps="${i}" enterkeyhint="next">
                     <div class="set-btns"><button type="button" class="sb ok ${s.done?"on":""}" data-done="${i}" aria-label="Feito" title="Feito">${s.done?"✓":""}</button><button type="button" class="sb no ${s.skipped?"on":""}" data-skip="${i}" aria-label="Não realizado" title="Não realizado">${s.skipped?"✕":""}</button></div>
                 </div>
             `).join("")}
@@ -2392,7 +2482,7 @@ function cloudCfg(){
 }
 const cloudOn=()=>{const c=cloudCfg();return !!(c.projectId&&c.apiKey&&/^[A-Za-z0-9_-]{8,}$/.test(c.secret||""));};
 
-let ownState=null,viewing=false,syncing=false,syncAgain=false,pollN=0,pendingRender=false,
+let ownState=null,viewing=false,syncing=false,syncAgain=false,pollN=0,pendingRender=false,profileGen=0,profileConfirmed=false,
     fichaSig="",pushTimer=null,badgeText="";
 
 const otherKey=()=>activeProfile==="admin"?"friend":"admin";
@@ -2417,6 +2507,8 @@ function payload(s){
         measures:s.measures||{},
         prefs:s.prefs||{},
         deleted:[...new Set(s.deleted||[])].sort(),
+        owner:s.owner||undefined,
+        fixAt:s.fixAt||undefined,
         updatedAt:s.updatedAt||0
     };
 }
@@ -2424,7 +2516,8 @@ function payload(s){
 /* Mescla os dados remotos dentro do objeto local, sem perder nada que só existe aqui */
 function mergeInto(t,r){
     if(!r)return false;
-    const sig=()=>stable([t.history,t.water,t.weight,t.measures,t.prefs,t.deleted,t.updatedAt]);
+    if(r.owner&&t.owner&&r.owner!==t.owner)return false;
+    const sig=()=>stable([t.history,t.water,t.weight,t.measures,t.prefs,t.deleted,t.updatedAt,t.fixAt]);
     const before=sig();
 
     const del=[...new Set([...(t.deleted||[]),...(r.deleted||[])])].sort();
@@ -2439,9 +2532,11 @@ function mergeInto(t,r){
     const ds=new Set(del);
     t.history=[...m.values()].filter(h=>!ds.has(h.id)).sort(histSort);
 
-    if((r.updatedAt||0)>(t.updatedAt||0)){
+    const rf=r.fixAt||0,tf=t.fixAt||0;
+    if(rf>tf||(rf===tf&&(r.updatedAt||0)>(t.updatedAt||0))){
         ["water","weight","measures","prefs"].forEach(k=>{if(r[k])t[k]=r[k];});
-        t.updatedAt=r.updatedAt;
+        t.updatedAt=Math.max(r.updatedAt||0,t.updatedAt||0);
+        t.fixAt=rf;
     }
     return sig()!==before;
 }
@@ -2521,48 +2616,61 @@ function setBadge(t){
 }
 
 async function syncNow(){
+    if(!profileConfirmed){setBadge("☁ escolha o perfil para sincronizar");return;}
     if(!cloudOn()||!db||!ownState){setBadge(cloudOn()?"☁ aguardando":"☁ sincronização desligada");return;}
     if(syncing){syncAgain=true;return;}
     syncing=true;
 
+    /* tudo que a rodada usa é capturado AGORA; se o perfil mudar no meio, a rodada é descartada */
+    const gen=profileGen,me=activeProfile,ot=otherKey(),own=ownState,vs=viewing?state:null,
+        stale=()=>gen!==profileGen;
     let changed=false;
 
     try{
-        const me=activeProfile,ot=otherKey();
+        own.owner=me;
 
         /* 1) meus dados */
         const rOwn=await cloudGet("perfil_"+me);
-        if(rOwn&&mergeInto(ownState,rOwn.obj)){
+        if(stale())return;
+        if(rOwn&&mergeInto(own,rOwn.obj)){
             changed=true;
-            await idbPut("state_"+me,ownState);
+            await idbPut("state_"+me,own);
         }
-        const rawOwn=stable(payload(ownState));
+        if(stale())return;
+        const rawOwn=stable(payload(own));
         if(!rOwn||rOwn.raw!==rawOwn)await cloudPut("perfil_"+me,rawOwn);
+        if(stale())return;
 
         /* 2) dados da outra pessoa (só leitura) */
         const rOt=await cloudGet("perfil_"+ot);
-        let os=viewing?state:await readProfile(ot);
+        if(stale())return;
+        let os=vs||await readProfile(ot);
+        if(stale())return;
 
-        if(rOt){
-            if(!os){os=initial();os.workouts=ownState.workouts;}
+        if(rOt&&(!rOt.obj.owner||rOt.obj.owner===ot)){
+            if(!os){os=initial();os.workouts=own.workouts;}
+            os.owner=ot;
             if(mergeInto(os,rOt.obj)){
                 changed=true;
                 await idbPut("state_"+ot,os);
             }
-        }else if(os&&((os.history||[]).length||Object.keys(os.weight||{}).length)){
+        }else if(!rOt&&os&&((os.history||[]).length||Object.keys(os.weight||{}).length)){
+            os.owner=ot;
             await cloudPut("perfil_"+ot,stable(payload(os)));
         }
+        if(stale())return;
 
         /* 3) ficha (a cada 6 consultas) */
         if(pollN%6===0){
             const rf=await cloudGet("ficha"),at=(await idbGet("ficha_at"))||0;
-            if(rf&&rf.obj.at>at&&!session){
+            if(stale())return;
+            if(rf&&(rf.obj.ver||1)>=FICHA_VERSION&&rf.obj.at>at&&!session){
                 await applyFicha(rf.obj);
                 changed=true;
-            }else if(me==="admin"&&(!rf||at>rf.obj.at)){
+            }else if(me==="admin"&&(!rf||at>rf.obj.at||(rf.obj.ver||1)<FICHA_VERSION)){
                 const at2=at||Date.now();
                 if(!at)await idbPut("ficha_at",at2);
-                await cloudPut("ficha",stable({at:at2,workouts:ownState.workouts}));
+                await cloudPut("ficha",stable({at:at2,ver:FICHA_VERSION,workouts:own.workouts}));
             }
         }
         pollN++;
@@ -2602,6 +2710,186 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){pollN=0;s
 window.addEventListener("online",()=>{pollN=0;syncNow();});
 window.addEventListener("focus",()=>syncNow());
 
+
+/* =========================================
+   PONTOS DE RESTAURAÇÃO (1 por dia, neste aparelho) E CORREÇÃO DE DUPLICADOS
+   ========================================= */
+const APP_VERSION="v21";
+const SNAP_KEEP=20;
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+function idbKeys(){
+    return new Promise(res=>{
+        try{
+            const r=db.transaction("data","readonly").objectStore("data").getAllKeys();
+            r.onsuccess=()=>res(r.result||[]);
+            r.onerror=()=>res([]);
+        }catch(e){res([]);}
+    });
+}
+function idbDel(k){
+    return new Promise(res=>{
+        try{
+            const tx=db.transaction("data","readwrite");
+            tx.objectStore("data").delete(k);
+            tx.oncomplete=()=>res();
+            tx.onerror=()=>res();
+        }catch(e){res();}
+    });
+}
+
+async function takeSnapshot(tag){
+    try{
+        const p=activeProfile,key=`snap_${p}_${waterKey()}`+(tag?"_"+tag:"");
+        if(!tag&&await idbGet(key))return;
+        const s=state;
+        await idbPut(key,{profile:p,at:Date.now(),history:clone(s.history||[]),water:clone(s.water||{}),weight:clone(s.weight||{}),measures:clone(s.measures||{}),prefs:clone(s.prefs||{}),deleted:clone(s.deleted||[])});
+        const keys=(await idbKeys()).filter(k=>typeof k==="string"&&k.startsWith(`snap_${p}_`)).sort();
+        for(const k of keys.slice(0,Math.max(0,keys.length-SNAP_KEEP)))await idbDel(k);
+    }catch(e){}
+}
+
+/* Correção do perfil da Naty: remove peso/medidas IDÊNTICOS aos da Kenia e registra 26/11 = 78,4 kg.
+   Roda sozinha 1 vez por aparelho e também pelo botão em Opções (manual, ignora o "já rodou"). */
+async function fixNatyData(manual){
+    if(activeProfile!=="friend"){
+        if(manual)alert("Escolha o perfil da Naty (Início > Trocar) e use este botão de novo.");
+        return;
+    }
+    if(viewing){if(manual)alert("Volte para \"Meus dados\" primeiro.");return;}
+
+    const FIX="fix_naty_peso_v1";
+    if(!manual&&await idbGet(FIX))return;
+
+    let other=await readProfile("admin"),src="cópia deste aparelho";
+    if(cloudOn()){
+        try{
+            const r=await cloudGet("perfil_admin");
+            if(r&&(!r.obj.owner||r.obj.owner==="admin")){other=r.obj;src="nuvem";}
+        }catch(e){
+            if(!other){
+                if(manual)alert("Sem internet e sem cópia local para comparar. Tente de novo com internet.");
+                return;
+            }
+        }
+    }
+
+    if(manual)await takeSnapshot("pre"+Date.now());
+
+    const ow=(other&&other.weight)||{},om=(other&&other.measures)||{};
+    let nw=0,nm=0,goalRemoved=false;
+
+    state.weight=state.weight||{};
+    state.measures=state.measures||{};
+    state.prefs=state.prefs||{};
+
+    Object.keys(state.weight).forEach(k=>{
+        if(ow[k]!==undefined&&ow[k]===state.weight[k]){delete state.weight[k];nw++;}
+    });
+    Object.keys(state.measures).forEach(k=>{
+        if(om[k]&&stable(om[k])===stable(state.measures[k])){delete state.measures[k];nm++;}
+    });
+    if(other&&other.prefs&&state.prefs.weightGoal!=null&&other.prefs.weightGoal===state.prefs.weightGoal){
+        delete state.prefs.weightGoal;goalRemoved=true;
+    }
+
+    const had=state.weight["2026-11-26"];
+    if(had===undefined)state.weight["2026-11-26"]=78.4;
+
+    state.owner="friend";
+    state.fixAt=Date.now();
+    state.updatedAt=state.fixAt;
+    await saveLocal();
+    await idbPut(FIX,Date.now());
+
+    let push="Sem internet/nuvem: será enviado na próxima sincronização.";
+    if(cloudOn()){
+        try{
+            const rf=await cloudGet("perfil_friend");
+            if(rf)mergeInto(state,rf.obj);
+            await saveLocal();
+            await cloudPut("perfil_friend",stable(payload(state)));
+            push="Enviado para a nuvem ✓";
+        }catch(e){push="Não consegui enviar agora ("+(e&&e.message||"rede")+"). Será enviado na próxima sincronização.";}
+    }
+
+    const msg=`Correção aplicada (comparação com a ${src}):\n• ${nw} peso(s) duplicado(s) removido(s)\n• ${nm} medição(ões) duplicada(s) removida(s)\n${goalRemoved?"• meta de peso final duplicada removida\n":""}• peso de 26/11: ${had===undefined?"78,4 kg registrado":fmtKg(had)+" kg (já existia, mantido)"}\n${push}`;
+    if(manual){alert(msg);render();}
+    else toast(`Perfil ajustado: ${nw} peso(s) e ${nm} medição(ões) duplicados removidos.`);
+}
+
+async function openSnapList(){
+    if(viewing){toast("Volte para \"Meus dados\" primeiro.");return;}
+    const p=activeProfile,keys=(await idbKeys()).filter(k=>typeof k==="string"&&k.startsWith(`snap_${p}_`)).sort().reverse();
+    let html="";
+    for(const k of keys){
+        const s=await idbGet(k);
+        if(!s)continue;
+        const m=k.match(/_(\d{4}-\d{2}-\d{2})(?:_(.+))?$/),d=m?keyBR(m[1]):k,pre=m&&m[2];
+        html+=`<div class="meas-item"><div><b>${esc(d)}${pre?" (antes de restaurar)":" (início do dia)"}</b><span>${(s.history||[]).length} treino(s) • ${Object.keys(s.weight||{}).length} peso(s) • ${Object.keys(s.measures||{}).length} medição(ões)</span></div><button type="button" class="soft" data-snap="${esc(k)}">Restaurar</button></div>`;
+    }
+    $("snapListBody").innerHTML=html||`<p class="muted">Ainda não há pontos salvos neste aparelho. Eles são criados automaticamente na primeira vez que você abre o app a cada dia.</p>`;
+    $("snapModal").classList.remove("hidden");
+}
+
+async function restoreSnap(key){
+    const snap=await idbGet(key);
+    if(!snap||viewing)return;
+    if(!confirm(`Restaurar este ponto?\n\nSeus dados voltam ao que estava salvo nele (${(snap.history||[]).length} treinos) e o que foi registrado depois será removido, inclusive nos outros aparelhos.\nUma cópia do estado atual é guardada antes, para você poder desfazer.`))return;
+
+    await takeSnapshot("pre"+Date.now());
+
+    const keep=new Set((snap.history||[]).map(h=>h.id)),del=new Set(state.deleted||[]);
+    (state.history||[]).forEach(h=>{if(!keep.has(h.id))del.add(h.id);});
+    keep.forEach(id=>del.delete(id));
+
+    const now=Date.now();
+    state.history=clone(snap.history||[]);
+    state.history.forEach(h=>{h.updatedAt=now;});
+    ["water","weight","measures","prefs"].forEach(k=>{state[k]=clone(snap[k]||{});});
+    state.deleted=[...del];
+
+    await save();
+    $("snapModal").classList.add("hidden");
+    render();
+    toast("Dados restaurados ♡");
+}
+
+async function fixDuplicates(){
+    if(viewing){toast("Volte para \"Meus dados\" primeiro.");return;}
+    const ot=otherKey();
+    let other=await readProfile(ot);
+    if(cloudOn()){
+        try{const r=await cloudGet("perfil_"+ot);if(r)other=r.obj;}catch(e){}
+    }
+    if(!other){toast("Não encontrei os dados da outra pessoa para comparar.");return;}
+
+    const ids=new Set((other.history||[]).map(h=>h.id)),
+        dupH=(state.history||[]).filter(h=>ids.has(h.id)),
+        dupW=Object.keys(state.weight||{}).filter(k=>other.weight&&other.weight[k]===state.weight[k]),
+        dupM=Object.keys(state.measures||{}).filter(k=>other.measures&&stable(other.measures[k])===stable(state.measures[k])),
+        dupA=Object.keys(state.water||{}).filter(k=>other.water&&(state.water[k]||[]).length>=2&&stable(other.water[k])===stable(state.water[k]));
+
+    const total=dupH.length+dupW.length+dupM.length+dupA.length;
+    if(!total){toast("Nenhum dado idêntico ao de "+otherName()+" foi encontrado.");return;}
+
+    if(!confirm(`Encontrei dados IDÊNTICOS aos de ${otherName()} neste perfil:\n\n• ${dupH.length} treino(s)\n• ${dupW.length} peso(s)\n• ${dupM.length} medição(ões)\n• ${dupA.length} dia(s) de água\n\nIsso costuma indicar cópia por engano. Remover do perfil atual?\n\nUse só no perfil que recebeu dados que não são dele. Uma cópia de segurança é guardada antes.`))return;
+
+    await takeSnapshot("pre"+Date.now());
+
+    const del=new Set(state.deleted||[]);
+    dupH.forEach(h=>del.add(h.id));
+    state.deleted=[...del];
+    state.history=state.history.filter(h=>!ids.has(h.id));
+    dupW.forEach(k=>delete state.weight[k]);
+    dupM.forEach(k=>delete state.measures[k]);
+    dupA.forEach(k=>delete state.water[k]);
+
+    await save();
+    render();
+    toast("Dados duplicados removidos ♡");
+}
+
 /* ----- ver os dados da outra pessoa ----- */
 async function setView(mode){
     const wantOther=mode==="other";
@@ -2610,6 +2898,7 @@ async function setView(mode){
 
     if(wantOther){
         const s=(await readProfile(otherKey()))||initial();
+        s.owner=otherKey();
         s.workouts=ownState.workouts;
         state=s;
         viewing=true;
@@ -2645,6 +2934,13 @@ function bindCloud(){
     $("cloudKey").value=c.apiKey||"";
     $("cloudSecret").value=c.secret||"";
 
+    $("snapOpen").onclick=openSnapList;
+    $("snapClose").onclick=()=>$("snapModal").classList.add("hidden");
+    $("snapListBody").onclick=e=>{const b=e.target.closest("[data-snap]");if(b)restoreSnap(b.dataset.snap);};
+    $("fixDup").onclick=fixDuplicates;
+    $("fixNaty").onclick=()=>fixNatyData(true);
+    $("appVer").textContent="Versão do app: "+APP_VERSION;
+
     $("cloudSave").onclick=()=>{
         const cfg={
             projectId:$("cloudProject").value.trim(),
@@ -2671,43 +2967,16 @@ function bindCloud(){
 
 const DUMBBELL='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>';
 
-
-/* Atualização da ficha v16 sem apagar histórico, água, peso ou medidas */
-async function migrateWorkoutPlanV16(){
-    const version=16;
-    const savedVersion=await idbGet("workout_plan_version");
-    if(savedVersion>=version)return;
-
-    const old=state.workouts||[];
-    const byName=new Map();
-    old.forEach(w=>(w.exercises||[]).forEach(e=>{
-        const k=String(e.name||"").trim().toLowerCase();
-        if(k)byName.set(k,e);
-    }));
-
-    const updated=seed.map((w,wi)=>({
-        id:"w"+wi,
-        day:w[0],
-        title:w[1],
-        muscle:w[2],
-        exercises:w[3].map((e,i)=>{
-            const previous=byName.get(e[0].trim().toLowerCase());
-            return {
-                id:previous?.id||("e"+wi+"_"+i),
-                name:e[0],muscle:e[1],equipment:e[2],sets:e[3],reps:e[4],
-                favorite:!!previous?.favorite,custom:false
-            };
-        })
-    }));
-
-    state.workouts=updated;
-    ownState=state;
-    fichaSig=fsig(updated);
-    await idbPut("shared_workouts",updated);
-    await idbPut("state_"+activeProfile,state);
-    await idbPut("ficha_at",Date.now());
-    await idbPut("workout_plan_version",version);
-}
+$("exerciseSession").addEventListener("keydown",e=>{
+    if(e.key!=="Enter"||!e.target.matches("input[data-weight],input[data-reps]"))return;
+    e.preventDefault();
+    const list=[...$("exerciseSession").querySelectorAll("input[data-weight],input[data-reps]")],
+        i=list.indexOf(e.target);
+    if(i>=0&&i<list.length-1){
+        list[i+1].focus();
+        if(list[i+1].select)list[i+1].select();
+    }else e.target.blur();
+});
 
 /* INICIALIZAÇÃO DO APLICATIVO */
 
@@ -2716,6 +2985,7 @@ async function migrateWorkoutPlanV16(){
     bindWeight();
     bindRem();
     bindMeasures();
+    bindSwap();
 
     $("workoutPicker").onchange=()=>{pickedWorkout=$("workoutPicker").value;renderHome();};
     $("weekSelect").onchange=()=>{weekOffset=+$("weekSelect").value;renderHome();};
@@ -2741,7 +3011,6 @@ async function migrateWorkoutPlanV16(){
     }
 
     ensureState();
-    try{await migrateWorkoutPlanV16();}catch(e){console.error("Falha ao atualizar a ficha:",e);}
 
     timer.seconds=timer.left=state.prefs.rest||60;
 
