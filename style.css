@@ -201,3 +201,10 @@ body.viewing .meas-item .soft{display:none!important}
 
 #chGoal{display:block;width:100%}
 .goal-leg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px!important;font-size:11px}.goal-leg i{display:inline-block;width:12px;height:12px;border-radius:4px}
+
+#weightList{text-align:left;margin-top:6px}body.viewing .wr-btn{display:none!important}
+
+/* ===== v21 ===== */
+.hero .hero-link{display:block;width:100%;color:#fff;margin-top:6px;font-size:13px;opacity:.95}
+body.viewing #swapBtn{display:none!important}
+.water-day{cursor:pointer}.water-day.sel b{color:var(--deep)}.water-day.sel .col{outline:2px solid var(--pink)}
