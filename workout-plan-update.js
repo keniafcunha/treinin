@@ -84,7 +84,7 @@
         ["Quarta-feira","Funcional","Polichinelo — 3 × 40<br>Agachamento com Salto — 3 × 15<br>Skipping Joelho Alto — 3 × 45 s"],
         ["Quinta-feira","Escada","15 a 20 min • alternar velocidades 3, 4 e 5"],
         ["Sexta-feira","Bike","15 min"],
-        ["Sábado","Funcional","Polichinelo — 3 × 40<br>Agachamento com Salto — 3 × 15<br>Skipping Joelho Alto — 3 × 45 s<br><br>Polichinelo — 3 × 30–45 s<br>Agachamento com Salto — 3 × 10–12<br>Skipping Joelho Alto — 3 × 30–45 s"]
+        ["Sábado","Funcional","Polichinelo — 3 × 40<br>Agachamento com Salto — 3 × 15<br>Skipping Joelho Alto — 3 × 45 s<"]
     ];
 
     function addCardio(){
