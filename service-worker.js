@@ -1,15 +1,6 @@
 /* Troque o número da versão sempre que atualizar os arquivos do app */
-const CACHE="meu-treino-v25";
-const ASSETS=["./","index.html","style.css","script.js","workout-plan-update.js","workout-plan-lock.js","cardio-calendar.js","manifest.json","icon-192.png","icon-512.png"];
-
-async function addPlanUpdater(response){
-    if(!response||!response.headers.get("content-type")?.includes("text/html"))return response;
-    let html=await response.text();
-    if(!html.includes("workout-plan-update.js"))html=html.replace(/<\/body>/i,'<script src="workout-plan-update.js?v=1"></script></body>');
-    if(!html.includes("workout-plan-lock.js"))html=html.replace(/<\/body>/i,'<script src="workout-plan-lock.js?v=1"></script></body>');
-    if(!html.includes("cardio-calendar.js"))html=html.replace(/<\/body>/i,'<script src="cardio-calendar.js?v=2"></script></body>');
-    return new Response(html,{status:response.status,statusText:response.statusText,headers:response.headers});
-}
+const CACHE="meu-treino-v22";
+const ASSETS=["./","index.html","style.css","script.js","manifest.json","icon-192.png","icon-512.png"];
 
 self.addEventListener("install",e=>{
     self.skipWaiting();
@@ -17,20 +8,25 @@ self.addEventListener("install",e=>{
 });
 
 self.addEventListener("activate",e=>{
-    e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+    e.waitUntil(
+        caches.keys()
+            .then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
+            .then(()=>self.clients.claim())
+    );
 });
 
+/* Rede primeiro (sempre pega a versão nova); cache só se estiver sem internet */
 self.addEventListener("fetch",e=>{
     const req=e.request;
     if(req.method!=="GET"||new URL(req.url).origin!==location.origin)return;
-    e.respondWith(fetch(req,{cache:"no-cache"}).then(async res=>{
-        const out=req.destination==="document"?await addPlanUpdater(res):res;
-        caches.open(CACHE).then(c=>c.put(req,out.clone()));
-        return out;
-    }).catch(async()=>{
-        const cached=await caches.match(req)||await caches.match("index.html");
-        return req.destination==="document"?addPlanUpdater(cached):cached;
-    }));
+
+    e.respondWith(
+        fetch(req,{cache:"no-cache"}).then(res=>{
+            const copy=res.clone();
+            caches.open(CACHE).then(c=>c.put(req,copy));
+            return res;
+        }).catch(()=>caches.match(req).then(r=>r||caches.match("index.html")))
+    );
 });
 
 self.addEventListener("notificationclick",e=>{
