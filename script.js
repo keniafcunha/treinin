@@ -276,11 +276,11 @@ document.querySelectorAll("[data-profile]").forEach(b=>
 
 $("profileSwitchHome").onclick=openProfilePicker;
 
-/* ----- descanso / troca de dias (vale só para a semana atual) ----- */
+/* ----- Descanso / troca de dias (vale só para a semana atual) ----- */
 function swapPreview(){
     const eff=effWeek(wkStart(new Date())),a=+$("swapRest").value,b=+$("swapTo").value;
     $("swapPreview").textContent=a===b?"Escolha dois dias diferentes.":
-        !eff[b].exercises.length?`${DAYS[a]} vira descanso e "${eff[a].title}" vai para ${DAYS[b]}.`:
+        !eff[b].exercises.length?`${DAYS[a]} vira Descanso e "${eff[a].title}" vai para ${DAYS[b]}.`:
         `"${eff[a].title}" e "${eff[b].title}" trocam de dia.`;
 }
 
@@ -410,7 +410,7 @@ function renderHome(){
             part=!!en&&!done&&(en.percent||0)>0;
         if(done)doneCount++;
         const rest=!wo||!wo.exercises.length;
-        strip+=`<div class="week-day ${weekOffset===0&&i===t?"today":""} ${done?"done":""} ${part?"part":""} ${rest?"rest":""}">${d}<b>${day.getDate()}</b>${rest?`<span class="wk zz">💤<i>descanso</i></span>`:`<span class="wk">${done?"✓":part?"◐":""}</span>`}</div>`;
+        strip+=`<div class="week-day ${weekOffset===0&&i===t?"today":""} ${done?"done":""} ${part?"part":""} ${rest?"rest":""}">${d}<b>${day.getDate()}</b>${rest?`<span class="wk zz">💤<i>Descanso</i></span>`:`<span class="wk">${done?"✓":part?"◐":""}</span>`}</div>`;
     });
 
     $("weekStrip").innerHTML=strip;
