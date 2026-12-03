@@ -1,14 +1,72 @@
 const DAYS=["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado","Domingo"],SHORT=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
 
-const seed=[
-["Segunda-feira","Treino A: Quadríceps + glúteos","Quadríceps e glúteos",[["Hack Squat", "Quadríceps", "Hack squat", 3, "10–12"],["Leg Press", "Quadríceps", "Leg press", 3, "10–12"],["Cadeira Extensora", "Quadríceps", "Máquina", 3, "12–15"],["Hack Squat Invertido", "Glúteos/Quadríceps", "Hack squat", 3, "10–12"],["Agachamento Búlgaro", "Quadríceps/Glúteos", "Halteres", 3, "10–12"],["Glúteo no Cabo", "Glúteos", "Cabo", 3, "12–15"],["Cadeira Adutora", "Adutores", "Máquina", 3, "12–15"],["Prancha", "Abdominal", "Peso corporal", 3, "30–45 s"]]],
-["Terça-feira","Treino B: Costas + ombros","Costas e ombros",[["Remada Curvada", "Costas", "Barra", 3, "10–12"],["Puxada Alta Frente", "Costas", "Polia", 3, "10–12"],["Remada Unilateral", "Costas", "Halter", 3, "10–12"],["Face Pull", "Costas/Deltoide posterior", "Cabo", 3, "15–20"],["Desenvolvimento com Halteres", "Ombros", "Halteres", 3, "10–12"],["Elevação Lateral", "Ombros", "Halteres", 3, "12–15"],["Prancha lateral", "Abdominal", "Peso corporal", 3, "30–45 s por lado"]]],
-["Quarta-feira","Treino C: Posteriores + glúteos","Posteriores e glúteos",[["Stiff", "Posteriores/Glúteos", "Barra ou halteres", 3, "10–12"],["Mesa Flexora", "Posteriores", "Máquina", 3, "12–15"],["Flexora Sentada", "Posteriores", "Máquina", 3, "12–15"],["Elevação Pélvica", "Glúteos", "Peso corporal/halter", 3, "10–12"],["Coice no Cabo", "Glúteos", "Cabo", 3, "12–15"],["Panturrilha em Pé", "Panturrilhas", "Máquina", 4, "15–20"],["Abdominal Elevação de Pernas no solo", "Abdominal", "Peso corporal", 3, "12–15"]]],
-["Quinta-feira","Treino D: Tríceps + peito + bíceps","Tríceps, peito e bíceps",[["Supino Inclinado", "Peito", "Halteres ou máquina", 3, "10–12"],["Voador", "Peito", "Máquina", 3, "12–15"],["Tríceps na Polia", "Tríceps", "Polia", 3, "10–12"],["Tríceps Francês", "Tríceps", "Halter", 3, "10–12"],["Rosca Direta", "Bíceps", "Barra", 3, "10–12"],["Rosca Martelo", "Bíceps", "Halteres", 3, "10–12"],["Abdominal bicicleta", "Abdominal", "Peso corporal", 3, "30–45 s por lado"]]],
-["Sexta-feira","Treino E: Pernas completas","Pernas completas",[["Agachamento Smith", "Quadríceps", "Smith", 3, "10–12"],["Afundo", "Quadríceps/Glúteos", "Peso livre", 3, "10–12"],["Prensa Unilateral", "Quadríceps/Posteriores", "Leg press", 3, "10–12"],["Flexora Sentada", "Posteriores", "Máquina", 3, "12–15"],["Agachamento Sumô", "Quadríceps/Glúteos", "Halter ou barra", 3, "10–12"],["Cadeira Abdutora", "Glúteos/Abdutores", "Máquina", 3, "15–20"],["Abdominal Crunch", "Abdominal", "Peso corporal", 3, "20–30"]]],
-["Sábado","Treino F: Superiores completos","Superiores completos",[["Remada Baixa", "Costas", "Cabo", 3, "10–12"],["Pulldown Neutro", "Costas", "Polia", 3, "12–15"],["Crucifixo", "Peito", "Halteres", 3, "12–15"],["Elevação Lateral", "Ombros", "Halteres", 3, "12–15"],["Elevação Frontal", "Ombros", "Halteres", 3, "12–15"],["Rosca Concentrada", "Bíceps", "Halter", 3, "10–12"],["Tríceps Coice", "Tríceps", "Halter", 3, "12–15"],["Abdominal Escalada", "Abdominal", "Peso corporal", 3, "30–45 s"]]],
-["Domingo","Descanso / Recuperação","Recuperação",[]]
+
+const seed = [
+  ["Segunda-feira", "Treino A: Quadríceps + glúteos", "Quadríceps e glúteos", [
+    ["Agachamento no Smith", "Quadríceps", "Smith", 3, "10–12"],
+    ["Leg Press 45", "Quadríceps", "Leg press", 3, "10–12"],
+    ["Cadeira Extensora", "Quadríceps", "Máquina", 3, "12–15"],
+    ["Abdução de Quadril na Polia", "Glúteos/Abdutores", "Polia", 3, "12–15"],
+    ["Cadeira Adutora", "Adutores", "Máquina", 3, "12–15"],
+    ["Agachamento Hack Vertical Reverso na Máquina", "Quadríceps/Glúteos", "Máquina", 3, "10–12"],
+    ["Abdominal Supra no Solo", "Abdominal", "Peso corporal", 3, "12–15"]
+  ]],
+
+  ["Terça-feira", "Treino B: Costas + ombros", "Costas e ombros", [
+    ["Puxada Aberta (Pegada Pronada)", "Costas", "Polia", 3, "10–12"],
+    ["Remada Baixa Sentada (Pegada Neutra)", "Costas", "Cabo", 3, "10–12"],
+    ["Remada Cavalinho", "Costas", "Máquina", 3, "10–12"],
+    ["Puxada com Triângulo (Pegada Neutra)", "Costas", "Polia", 3, "10–12"],
+    ["Desenvolvimento Sentado com Halteres", "Ombros", "Halteres", 3, "10–12"],
+    ["Elevação Lateral com Halteres", "Ombros", "Halteres", 3, "12–15"],
+    ["Prancha Frontal", "Abdominal", "Peso corporal", 3, "30–45 s"]
+  ]],
+
+  ["Quarta-feira", "Treino C: Posteriores + glúteos", "Posteriores e glúteos", [
+    ["Stiff com Barra", "Posteriores/Glúteos", "Barra", 3, "10–12"],
+    ["Mesa Flexora", "Posteriores", "Máquina", 3, "12–15"],
+    ["Flexão de Joelho em Pé", "Posteriores", "Máquina", 3, "12–15"],
+    ["Elevação Pélvica na Máquina", "Glúteos", "Máquina", 3, "10–12"],
+    ["Agachamento Sumô com Kettlebell no Step", "Glúteos/Quadríceps", "Kettlebell", 3, "10–12"],
+    ["Panturrilha no Hack", "Panturrilhas", "Hack", 4, "15–20"],
+    ["Flexão Lateral de Tronco no Banco Romano", "Abdominal/Oblíquos", "Banco Romano", 3, "12–15"]
+  ]],
+
+  ["Quinta-feira", "Treino D: Tríceps + peito + bíceps", "Tríceps, peito e bíceps", [
+    ["Crucifixo Peitoral na Máquina", "Peito", "Máquina", 3, "12–15"],
+    ["Supino Inclinado na Máquina", "Peito", "Máquina", 3, "10–12"],
+    ["Tríceps na Polia com Barra Reta", "Tríceps", "Polia", 3, "10–12"],
+    ["Tríceps Francês na Polia com Corda", "Tríceps", "Polia", 3, "10–12"],
+    ["Rosca Direta na Polia Baixa com Barra Reta", "Bíceps", "Polia", 3, "10–12"],
+    ["Rosca Martelo na Polia com Corda", "Bíceps", "Polia", 3, "10–12"],
+    ["Canivete Abdominal", "Abdominal", "Peso corporal", 3, "12–15"]
+  ]],
+
+  ["Sexta-feira", "Treino E: Pernas completas", "Pernas completas", [
+    ["Agachamento Hack na Máquina", "Quadríceps", "Hack", 3, "10–12"],
+    ["Avanço", "Quadríceps/Glúteos", "Peso livre", 3, "10–12"],
+    ["Extensão de Quadril na Polia Baixa", "Glúteos", "Polia", 3, "12–15"],
+    ["Cadeira Abdutora", "Glúteos/Abdutores", "Máquina", 3, "15–20"],
+    ["Leg Press Sentado", "Quadríceps/Posteriores", "Máquina", 3, "10–12"],
+    ["Cadeira Flexora", "Posteriores", "Máquina", 3, "12–15"],
+    ["Panturrilha no Leg Press Horizontal", "Panturrilhas", "Leg press", 4, "15–20"],
+    ["Hiperextensão Lombar", "Lombar/Glúteos", "Banco Romano", 3, "12–15"]
+  ]],
+
+  ["Sábado", "Treino F: Superiores completos + cardio", "Superiores completos", [
+    ["Remada Baixa Sentada (Pegada Pronada)", "Costas", "Cabo", 3, "10–12"],
+    ["Crucifixo Inverso na Máquina", "Costas/Deltoide posterior", "Máquina", 3, "12–15"],
+    ["Elevação Frontal com Halteres", "Ombros", "Halteres", 3, "12–15"],
+    ["Rosca Martelo com Halteres", "Bíceps", "Halteres", 3, "10–12"],
+    ["Rosca Alternada com Halteres", "Bíceps", "Halteres", 3, "10–12"],
+    ["Tríceps Testa Corda na Polia", "Tríceps", "Polia", 3, "10–12"],
+    ["Tríceps Francês com Halter", "Tríceps", "Halter", 3, "10–12"],
+    ["Abdominal com Toque Alternado no Calcanhar", "Abdominal/Oblíquos", "Peso corporal", 3, "12–15 por lado"]
+  ]],
+
+  ["Domingo", "Descanso / Recuperação", "Recuperação", []]
 ];
+
 
 const FICHA_VERSION=2;
 
