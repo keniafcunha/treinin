@@ -1,6 +1,14 @@
 /* Troque o número da versão sempre que atualizar os arquivos do app */
-const CACHE="meu-treino-v22";
-const ASSETS=["./","index.html","style.css","script.js","manifest.json","icon-192.png","icon-512.png"];
+const CACHE="meu-treino-v23";
+const ASSETS=["./","index.html","style.css","script.js","workout-plan-update.js","manifest.json","icon-192.png","icon-512.png"];
+
+async function addPlanUpdater(response){
+    if(!response||!response.headers.get("content-type")?.includes("text/html"))return response;
+    const html=await response.text();
+    if(html.includes("workout-plan-update.js"))return new Response(html,{status:response.status,statusText:response.statusText,headers:response.headers});
+    const updated=html.replace(/<\/body>/i,'<script src="workout-plan-update.js?v=1"></script></body>');
+    return new Response(updated,{status:response.status,statusText:response.statusText,headers:response.headers});
+}
 
 self.addEventListener("install",e=>{
     self.skipWaiting();
@@ -15,17 +23,20 @@ self.addEventListener("activate",e=>{
     );
 });
 
-/* Rede primeiro (sempre pega a versão nova); cache só se estiver sem internet */
+/* Rede primeiro; aplica o complemento da ficha ao HTML e usa cache sem internet. */
 self.addEventListener("fetch",e=>{
     const req=e.request;
     if(req.method!=="GET"||new URL(req.url).origin!==location.origin)return;
 
     e.respondWith(
-        fetch(req,{cache:"no-cache"}).then(res=>{
-            const copy=res.clone();
-            caches.open(CACHE).then(c=>c.put(req,copy));
-            return res;
-        }).catch(()=>caches.match(req).then(r=>r||caches.match("index.html")))
+        fetch(req,{cache:"no-cache"}).then(async res=>{
+            const out=req.destination==="document"?await addPlanUpdater(res):res;
+            caches.open(CACHE).then(c=>c.put(req,out.clone()));
+            return out;
+        }).catch(async()=>{
+            const cached=await caches.match(req)||await caches.match("index.html");
+            return req.destination==="document"?addPlanUpdater(cached):cached;
+        })
     );
 });
 
