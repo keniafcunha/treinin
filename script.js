@@ -409,7 +409,8 @@ function renderHome(){
             done=!!en&&(en.percent||0)>=100,
             part=!!en&&!done&&(en.percent||0)>0;
         if(done)doneCount++;
-        strip+=`<div class="week-day ${weekOffset===0&&i===t?"today":""} ${done?"done":""} ${part?"part":""}">${d}<b>${day.getDate()}</b><span class="wk">${done?"✓":part?"◐":(!wo||!wo.exercises.length)?"♡":""}</span></div>`;
+        const rest=!wo||!wo.exercises.length;
+        strip+=`<div class="week-day ${weekOffset===0&&i===t?"today":""} ${done?"done":""} ${part?"part":""} ${rest?"rest":""}">${d}<b>${day.getDate()}</b>${rest?`<span class="wk zz">💤<i>descanso</i></span>`:`<span class="wk">${done?"✓":part?"◐":""}</span>`}</div>`;
     });
 
     $("weekStrip").innerHTML=strip;
