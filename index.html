@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -98,10 +99,10 @@
 <div class="chips" id="progPeriod"><button type="button" data-p="4" class="on">4 semanas</button><button type="button" data-p="12">12 semanas</button><button type="button" data-p="26">6 meses</button><button type="button" data-p="all">Tudo</button></div>
 <h3 class="prog-h">Alertas e insights</h3><div id="progAlerts"></div>
 <h3 class="prog-h">Indicadores do período</h3><div class="kpis" id="progKpis"></div>
-<div class="chart-card"><h3>Metas semanais de peso</h3><p class="muted">Semana de quinta a quarta • meta: 1,5 kg a menos que o peso registrado na quinta</p><div id="progGoals"></div></div>
+<div class="chart-card"><h3>Metas semanais de peso</h3><p class="muted">Semana de quinta a quinta • a pesagem da quinta seguinte fecha a semana • meta: 1,5 kg</p><div id="progGoals"></div></div>
 <div class="chart-card"><h3>Constância</h3><p class="muted">Últimas 12 semanas, dia a dia</p><div class="heat-wrap" id="progHeat"></div><p class="muted heat-leg"><i class="hc l2"></i> treino completo <i class="hc l1"></i> parcial <i class="hc l0"></i> sem treino</p></div>
 <div class="chart-card"><h3>Treinos por semana</h3><p class="muted">Concluídos (colunas) e parciais (claro) × meta do plano</p><canvas id="chWeekly" height="190"></canvas></div>
-<div class="chart-card"><h3>Meta de peso por semana</h3><p class="muted">Quanto você perdeu em cada semana (quinta a quarta) × meta de 1,5 kg. A última coluna é a semana atual.</p><canvas id="chGoal" height="200"></canvas><p class="muted goal-leg"><i style="background:#c0556f"></i> não cumprida <i style="background:#2f8f5b"></i> cumprida <i style="background:#3f74bf"></i> superada <i style="background:#cfc3de"></i> sem registro</p></div>
+<div class="chart-card"><h3>Meta de peso por semana</h3><p class="muted">Histórico completo: cada semana vai de quinta a quinta. A pesagem da quinta seguinte fecha a semana anterior.</p><div id="goalChartWrap" style="width:100%;overflow-x:auto"><canvas id="chGoal" height="200"></canvas></div><p class="muted goal-leg"><i style="background:#c0556f"></i> não cumprida <i style="background:#2f8f5b"></i> cumprida <i style="background:#3f74bf"></i> superada <i style="background:#cfc3de"></i> sem registro</p></div>
 <div class="chart-card"><h3>Séries por grupo muscular</h3><p class="muted">Média por semana. Faixa de referência: 10 a 20 séries.</p><div id="progMuscle"></div></div>
 <div class="chart-card"><h3>Recordes recentes</h3><div id="progPRs"></div></div>
 <div class="chart-card"><h3>Evolução por exercício</h3><p class="muted">Compare até 5 exercícios no mesmo gráfico (ex.: Leg Press e Agachamento).</p>
@@ -138,5 +139,5 @@
   </div>
 </section>
 <div id="toast" role="status"></div>
-<script src="script.js?v=21"></script>
+<script src="script.js?v=22"></script>
 </body></html>
