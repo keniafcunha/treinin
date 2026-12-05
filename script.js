@@ -1140,35 +1140,52 @@ function thuStart(d){
 }
 
 function weekGoal(thu){
-    const keys=Object.keys(state.weight||{}).sort(),tk=waterKey(thu),
+ 
+function weekGoal(thu){
+    const keys=Object.keys(state.weight||{}).sort(),
+        tk=waterKey(thu),
         end=new Date(thu);
+
     end.setDate(end.getDate()+6);
 
-    let bk=keys.includes(tk)?tk:null,approx=false;
-    if(!bk){
-        const prev=keys.filter(k=>k<tk&&(thu-keyToDate(k))/86400000<=6).pop();
-        if(prev){bk=prev;approx=true;}
-    }
-    if(!bk)return {thu,end,none:true};
+    const prev=keys.filter(k=>
+        k<=tk&&(thu-keyToDate(k))/86400000<=6
+    ).pop();
 
-    const base=state.weight[bk],target=Math.round((base-WEEK_LOSS)*10)/10,
-        ek=waterKey(end),inWin=keys.filter(k=>k>tk&&k<=ek);
+    if(!prev)return {thu,end,none:true};
 
-    /* sem registro até quarta: a pesagem da quinta seguinte fecha a semana (é o histórico de quinta em quinta) */
-    const nt=new Date(thu);nt.setDate(nt.getDate()+7);
-    const nk=waterKey(nt);
-    let viaNext=false;
-    if(!inWin.length&&state.weight[nk]!=null){inWin.push(nk);viaNext=true;}
+    const base=state.weight[prev],
+        target=Math.round((base-WEEK_LOSS)*10)/10;
 
-    const cur=inWin.length?state.weight[inWin[inWin.length-1]]:null,
-        loss=cur==null?null:Math.round((base-cur)*10)/10,
-        today=new Date();today.setHours(0,0,0,0);
+    const nt=new Date(thu);
+    nt.setDate(nt.getDate()+7);
+
+    const nk=waterKey(nt),
+        inWin=keys.filter(k=>k>tk&&k<=nk);
+
+    const finalKey=inWin.length?inWin[inWin.length-1]:null,
+        cur=finalKey?state.weight[finalKey]:null,
+        loss=cur==null?null:Math.round((base-cur)*10)/10;
+
+    const today=new Date();
+    today.setHours(0,0,0,0);
 
     let st="wait";
-    if(loss!=null)st=loss>WEEK_LOSS+1e-9?"over":loss>=WEEK_LOSS-1e-9?"hit":"miss";
 
-    return {thu,end,base,bk,approx,target,cur,loss,st,viaNext,open:end>=today&&!viaNext};
+    if(loss!=null){
+        st=loss>WEEK_LOSS+1e-9?"over":
+           loss>=WEEK_LOSS-1e-9?"hit":"miss";
+    }
+
+    return {
+        thu,end,base,bk:prev,
+        approx:prev!==tk,
+        target,cur,loss,st,
+        viaNext:finalKey===nk,
+        open:end>=today&&finalKey!==nk
+    };
 }
+
 
 const goalLabel={
     miss:["Meta não atingida","✕"],
@@ -1316,7 +1333,7 @@ function drawGoalChart(win){
         pad=36,top=24,bottom=H-26,t0=thuStart(new Date()),
         wk=Object.keys(state.weight||{}).sort(),
         sinceFirst=wk.length?Math.round((t0-thuStart(keyToDate(wk[0])))/604800000)+1:0,
-        n=Math.min(26,Math.max(4,win.weeks,sinceFirst));
+        n=Math.max(4,win.weeks,sinceFirst);
 
     const G=Array.from({length:n},(_,i)=>{
         const t=new Date(t0);t.setDate(t.getDate()-7*(n-1-i));
