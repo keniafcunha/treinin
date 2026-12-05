@@ -693,7 +693,9 @@ function renderProgress(){
     renderGoals();
     renderHeat();
     drawWeeklyChart(W);
-    drawGoalChart(win);
+    requestAnimationFrame(()=>{
+        if($("progress").classList.contains("active"))drawGoalChart();
+    });
     renderMuscle(win);
     renderPRs();
 
@@ -933,29 +935,29 @@ function thuStart(d){
 }
 
 function weekGoal(thu){
-    const keys=Object.keys(state.weight||{}).sort(),tk=waterKey(thu),
-        end=new Date(thu);
-    // A pesagem da quinta seguinte fecha a semana anterior e pode ser
-    // usada como resultado final, sem apagar nem alterar o registro original.
+    // A semana começa na quinta e só fecha na quinta seguinte.
+    // A pesagem da quinta seguinte é o resultado da semana anterior.
+    const keys=Object.keys(state.weight||{}).filter(k=>Number.isFinite(state.weight[k])).sort(),
+        tk=waterKey(thu),end=new Date(thu);
     end.setDate(end.getDate()+7);
 
     let bk=keys.includes(tk)?tk:null,approx=false;
     if(!bk){
-        const prev=keys.filter(k=>k<tk&&(thu-keyToDate(k))/86400000<=6).pop();
+        const prev=keys.filter(k=>k<tk&&(keyToDate(tk)-keyToDate(k))/86400000<=6).pop();
         if(prev){bk=prev;approx=true;}
     }
-    if(!bk)return {thu,end,none:true};
+    if(!bk)return {thu,end,none:true,st:"wait",loss:null,cur:null};
 
-    const base=state.weight[bk],target=Math.round((base-WEEK_LOSS)*10)/10,
-        ek=waterKey(end),inWin=keys.filter(k=>k>tk&&k<=ek),
-        cur=inWin.length?state.weight[inWin[inWin.length-1]]:null,
+    const base=Number(state.weight[bk]),target=Math.round((base-WEEK_LOSS)*10)/10,
+        ek=waterKey(end),inWin=keys.filter(k=>k>bk&&k<=ek),
+        cur=inWin.length?Number(state.weight[inWin[inWin.length-1]]):null,
         loss=cur==null?null:Math.round((base-cur)*10)/10,
         today=new Date();today.setHours(0,0,0,0);
 
     let st="wait";
     if(loss!=null)st=loss>WEEK_LOSS+1e-9?"over":loss>=WEEK_LOSS-1e-9?"hit":"miss";
 
-    return {thu,end,base,bk,approx,target,cur,loss,st,open:end>=today};
+    return {thu,end,base,bk,approx,target,cur,loss,st,open:end>today};
 }
 
 const goalLabel={
@@ -979,11 +981,11 @@ function goalCard(){
         return `<article class="kpi wide"><span class="kl">Meta de peso da semana (quinta a quarta)</span><strong>—</strong><em>Registre seu peso na quinta-feira para definir a meta da semana (${fmt1(WEEK_LOSS)} kg a menos).</em></article>`;
     }
     const lb=goalLabel[g.st],cls=g.st==="miss"?"dn":(g.st==="hit"||g.st==="over")?"up":"";
-    return `<article class="kpi wide goal"><span class="kl">Meta de peso da semana • ${fmtDM(g.thu)} a ${fmtDM(g.end)} (qui a qua)</span>
+    return `<article class="kpi wide goal"><span class="kl">Meta de peso da semana • ${fmtDM(g.thu)} a ${fmtDM(g.end)} (qui a qui)</span>
         <strong>${fmt1(g.target)} kg</strong>
         <em>Base: ${fmt1(g.base)} kg ${g.approx?"(último registro antes da quinta)":"(registro de quinta)"} − ${fmt1(WEEK_LOSS)} kg</em>
         <b class="gst ${cls}">${lb[1]} ${lb[0]}</b>
-        <em>${goalSub(g)}${g.open?" Semana em andamento, vai até quarta "+fmtDM(g.end)+".":""}</em></article>`;
+        <em>${goalSub(g)}${g.open?" Semana em andamento, fecha na quinta "+fmtDM(g.end)+".":""}</em></article>`;
 }
 
 function renderGoals(){
@@ -994,7 +996,7 @@ function renderGoals(){
         const g=weekGoal(t);
         if(g.none)continue;
         const lb=goalLabel[g.st],cls=g.st==="miss"?"dn":(g.st==="hit"||g.st==="over")?"up":"";
-        rows+=`<div class="goalrow"><div><b>${fmtDM(g.thu)} a ${fmtDM(g.end)}</b><span>base ${fmt1(g.base)} • meta ${fmt1(g.target)} • ${g.cur!=null?"final "+fmt1(g.cur):"sem novo registro"}</span></div><div class="gst ${cls}">${lb[1]} ${g.loss!=null?(g.loss>0?"−":g.loss<0?"+":"")+fmt1(Math.abs(g.loss)):""}</div></div>`;
+        rows+=`<div class="goalrow"><div><b>${fmtDM(g.thu)} a ${fmtDM(g.end)}</b><span>base ${fmt1(g.base)} • meta ${fmt1(g.target)} • ${g.cur!=null?"final "+fmt1(g.cur):"aguardando pesagem de fechamento"}</span></div><div class="gst ${cls}">${lb[1]} ${g.loss!=null?(g.loss>0?"−":g.loss<0?"+":"")+fmt1(Math.abs(g.loss)):""}</div></div>`;
     }
     $("progGoals").innerHTML=rows||`<p class="muted">Registre seu peso na quinta-feira (aba Peso) para começar a acompanhar as metas semanais.</p>`;
 }
@@ -1099,69 +1101,70 @@ function drawWeeklyChart(W){
     weekLabels(W,x,pad,bw,H);
 }
 
-function drawGoalChart(win){
-    const cv=$("chGoal"),wrap=cv.parentElement,
+function drawGoalChart(){
+    const cv=$("chGoal"),wrap=$("goalChartWrap")||cv.parentElement,
         viewport=wrap.clientWidth||cv.clientWidth||320,
-        H=200,pad=36,top=24,bottom=H-26,th=themeNow(),
-        keys=Object.keys(state.weight||{}).sort();
+        H=200,pad=38,top=25,bottom=H-28,th=themeNow(),
+        keys=Object.keys(state.weight||{}).filter(k=>Number.isFinite(state.weight[k])).sort();
 
-    // O gráfico usa o histórico inteiro de pesagens, sem depender do filtro
-    // de período dos demais indicadores da tela de Progresso.
+    if(wrap)wrap.style.overflowX="auto";
     if(!keys.length){
         const x=cvSize("chGoal",viewport,H);
+        cv.style.maxWidth="none";
         x.fillStyle="#887780";x.font="13px sans-serif";x.textAlign="center";
-        x.fillText("Registre seu peso na quinta e depois na semana",viewport/2,H/2-6);
-        x.fillText("para ver se a meta foi cumprida.",viewport/2,H/2+14);
+        x.fillText("Registre seu peso para iniciar o histórico",viewport/2,H/2);
         return;
     }
 
+    // Mostra todas as semanas desde a primeira pesagem, sem obedecer ao filtro
+    // de 4/12/26 semanas aplicado aos demais indicadores.
     const first=thuStart(keyToDate(keys[0])),last=thuStart(new Date()),
         n=Math.max(1,Math.floor((last-first)/604800000)+1),
         G=Array.from({length:n},(_,i)=>{
             const t=new Date(first);t.setDate(t.getDate()+7*i);
             return weekGoal(t);
         }),
-        step=46,w=Math.max(viewport,pad+n*step+12),
+        step=52,w=Math.max(viewport,pad+n*step+16),
         x=cvSize("chGoal",w,H);
+    cv.style.maxWidth="none";
+    cv.style.display="block";
 
-    if(wrap)wrap.style.overflowX="auto";
-
-    const vals=G.map(g=>g.loss==null?0:g.loss),
-        mx=Math.max(WEEK_LOSS,...vals)+0.6,mn=Math.min(0,...vals)-(Math.min(0,...vals)<0?0.4:0),
-        y=v=>bottom-(v-mn)/(mx-mn)*(bottom-top),bw=(w-pad-6)/n,
+    const vals=G.filter(g=>g.loss!=null).map(g=>g.loss),
+        mx=Math.max(WEEK_LOSS,...vals,0)+0.7,
+        mn=Math.min(0,...vals)-(Math.min(0,...vals)<0?0.5:0),
+        y=v=>bottom-(v-mn)/(mx-mn)*(bottom-top),
+        bw=(w-pad-8)/n,
         col={miss:"#c0556f",hit:"#2f8f5b",over:"#3f74bf",wait:"#cfc3de"};
 
     x.strokeStyle=th.border;x.lineWidth=1;
-    x.beginPath();x.moveTo(pad,top-8);x.lineTo(pad,bottom);x.stroke();
+    x.beginPath();x.moveTo(pad,top-8);x.lineTo(pad,bottom);x.lineTo(w-4,bottom);x.stroke();
     x.beginPath();x.moveTo(pad,y(0));x.lineTo(w-4,y(0));x.stroke();
 
     x.fillStyle="#887780";x.font="10px sans-serif";x.textAlign="right";
-    x.fillText("0",pad-5,y(0)+3);
-
+    x.fillText("0",pad-6,y(0)+3);
     x.setLineDash([4,4]);x.strokeStyle=th.dark;x.beginPath();
     x.moveTo(pad,y(WEEK_LOSS));x.lineTo(w-4,y(WEEK_LOSS));x.stroke();x.setLineDash([]);
     x.fillStyle=th.dark;x.textAlign="left";
-    x.fillText("meta "+fmt1(WEEK_LOSS)+" kg",pad+4,y(WEEK_LOSS)-4);
+    x.fillText("meta "+fmt1(WEEK_LOSS)+" kg",pad+4,y(WEEK_LOSS)-5);
 
     G.forEach((g,i)=>{
-        const bx=pad+i*bw+bw*0.15,bwid=bw*0.7,v=g.loss==null?0:g.loss,yy=y(v);
-        x.fillStyle=g.none?"transparent":col[g.st];
-        if(g.none||g.loss==null){
-            if(!g.none)x.fillRect(bx,y(0)-2,bwid,3);
+        const bx=pad+i*bw+bw*0.16,bwid=Math.max(5,bw*0.68),
+            hasResult=g.loss!=null&&!g.none,v=hasResult?g.loss:0,yy=y(v);
+        x.fillStyle=hasResult?col[g.st]:col.wait;
+        if(hasResult){
+            x.fillRect(bx,Math.min(y(0),yy),bwid,Math.max(3,Math.abs(y(0)-yy)));
+            x.fillStyle="#332a30";x.textAlign="center";x.font="10px sans-serif";
+            x.fillText((v>0?"−":v<0?"+":"")+fmt1(Math.abs(v)),bx+bwid/2,v>=0?Math.max(top+10,yy-5):Math.min(bottom-12,yy+13));
         }else{
-            x.fillRect(bx,Math.min(y(0),yy),bwid,Math.max(2,Math.abs(y(0)-yy)));
-            if(bw>=22){
-                x.fillStyle="#332a30";x.textAlign="center";x.font="10px sans-serif";
-                x.fillText((v>0?"−":v<0?"+":"")+fmt1(Math.abs(v)),bx+bwid/2,v>=0?yy-4:yy+12);
-            }
+            // Marcador lilás indica semana sem pesagem suficiente para fechar a meta.
+            x.fillRect(bx,y(0)-3,bwid,6);
         }
     });
 
-    const k=Math.ceil(n/8);
+    const every=Math.max(1,Math.ceil(n/10));
     x.fillStyle="#887780";x.font="10px sans-serif";x.textAlign="center";
-    G.forEach((g,i)=>{if(i%k===0||i===n-1)x.fillText(fmtDM(g.thu),pad+i*bw+bw/2,H-8);});
+    G.forEach((g,i)=>{if(i%every===0||i===n-1)x.fillText(fmtDM(g.thu),pad+i*bw+bw/2,H-8);});
 }
-
 /* ----- séries por grupo muscular ----- */
 function renderMuscle(win){
     const c=muscleCounts(win.start),
