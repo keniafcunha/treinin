@@ -1139,7 +1139,6 @@ function thuStart(d){
     return x;
 }
 
-function weekGoal(thu){
  
 function weekGoal(thu){
     const keys=Object.keys(state.weight||{}).sort(),
