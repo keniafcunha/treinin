@@ -935,7 +935,9 @@ function thuStart(d){
 function weekGoal(thu){
     const keys=Object.keys(state.weight||{}).sort(),tk=waterKey(thu),
         end=new Date(thu);
-    end.setDate(end.getDate()+6);
+    // A pesagem da quinta seguinte fecha a semana anterior e pode ser
+    // usada como resultado final, sem apagar nem alterar o registro original.
+    end.setDate(end.getDate()+7);
 
     let bk=keys.includes(tk)?tk:null,approx=false;
     if(!bk){
@@ -1098,20 +1100,31 @@ function drawWeeklyChart(W){
 }
 
 function drawGoalChart(win){
-    const w=$("chGoal").clientWidth||320,H=200,x=cvSize("chGoal",w,H),th=themeNow(),
-        pad=36,top=24,bottom=H-26,n=Math.max(4,win.weeks),t0=thuStart(new Date());
+    const cv=$("chGoal"),wrap=cv.parentElement,
+        viewport=wrap.clientWidth||cv.clientWidth||320,
+        H=200,pad=36,top=24,bottom=H-26,th=themeNow(),
+        keys=Object.keys(state.weight||{}).sort();
 
-    const G=Array.from({length:n},(_,i)=>{
-        const t=new Date(t0);t.setDate(t.getDate()-7*(n-1-i));
-        return weekGoal(t);
-    });
-
-    if(!G.some(g=>!g.none&&g.loss!=null)){
+    // O gráfico usa o histórico inteiro de pesagens, sem depender do filtro
+    // de período dos demais indicadores da tela de Progresso.
+    if(!keys.length){
+        const x=cvSize("chGoal",viewport,H);
         x.fillStyle="#887780";x.font="13px sans-serif";x.textAlign="center";
-        x.fillText("Registre seu peso na quinta e depois na semana",w/2,H/2-6);
-        x.fillText("para ver se a meta foi cumprida.",w/2,H/2+14);
+        x.fillText("Registre seu peso na quinta e depois na semana",viewport/2,H/2-6);
+        x.fillText("para ver se a meta foi cumprida.",viewport/2,H/2+14);
         return;
     }
+
+    const first=thuStart(keyToDate(keys[0])),last=thuStart(new Date()),
+        n=Math.max(1,Math.floor((last-first)/604800000)+1),
+        G=Array.from({length:n},(_,i)=>{
+            const t=new Date(first);t.setDate(t.getDate()+7*i);
+            return weekGoal(t);
+        }),
+        step=46,w=Math.max(viewport,pad+n*step+12),
+        x=cvSize("chGoal",w,H);
+
+    if(wrap)wrap.style.overflowX="auto";
 
     const vals=G.map(g=>g.loss==null?0:g.loss),
         mx=Math.max(WEEK_LOSS,...vals)+0.6,mn=Math.min(0,...vals)-(Math.min(0,...vals)<0?0.4:0),
@@ -1144,7 +1157,7 @@ function drawGoalChart(win){
         }
     });
 
-    const k=Math.ceil(n/6);
+    const k=Math.ceil(n/8);
     x.fillStyle="#887780";x.font="10px sans-serif";x.textAlign="center";
     G.forEach((g,i)=>{if(i%k===0||i===n-1)x.fillText(fmtDM(g.thu),pad+i*bw+bw/2,H-8);});
 }
