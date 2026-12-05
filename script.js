@@ -3350,3 +3350,5 @@ $("exerciseSession").addEventListener("keydown",e=>{
         navigator.serviceWorker.register("service-worker.js").catch(()=>{});
     }
 })();
+
+console.log("MEUTREINO TESTE OK");
