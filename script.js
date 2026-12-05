@@ -1141,6 +1141,7 @@ function thuStart(d){
 
  
 function weekGoal(thu){
+
     const keys=Object.keys(state.weight||{}).sort(),
         tk=waterKey(thu),
         end=new Date(thu);
@@ -1192,6 +1193,12 @@ const goalLabel={
     over:["Meta superada 🎉","★"],
     wait:["Aguardando novo registro","…"]
 };
+// TESTE TEMPORÁRIO
+console.log("TESTE META SEMANAL", {
+    semana: "26/11/2026",
+    resultado: weekGoal(new Date(2026,10,26)),
+    pesos: state.weight
+});
 
 function goalSub(g){
     if(g.loss==null)return "Registre seu peso ao longo da semana para acompanhar.";
